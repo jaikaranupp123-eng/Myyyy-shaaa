@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Myyy Shaaaa 💗</title>
+<style>
+body{
+margin:0;
+font-family: 'Arial', sans-serif;
+background:#ffd1e8;
+color:#4a0f2e;
+text-align:center;
+overflow:hidden;
+}
+
+.page{
+display:none;
+padding:40px;
+min-height:100vh;
+}
+
+.active{
+display:block;
+}
+
+h1{
+color:#d63384;
+animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 5px pink;}
+to{text-shadow:0 0 15px red;}
+}
+
+.btn{
+background:#d63384;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.btn:hover{background:#a11261;}
+
+.bouquet{width:200px;}
+
+.gallery img{
+width:250px;
+margin:10px;
+border-radius:10px;
+border:3px solid #d63384;
+}
+
+.letter{
+background:white;
+padding:25px;
+width:70%;
+margin:auto;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Running NO Button */
+#noBtn{
+position:absolute;
+transition:0.3s;
+}
+
+/* Hearts animation */
+.heart{
+position:fixed;
+bottom:-50px;
+font-size:30px;
+animation: float 5s linear infinite;
+}
+
+@keyframes float{
+0%{bottom:-50px;opacity:1;}
+100%{bottom:100vh;opacity:0;}
+}
+
+/* Sparkles */
+.sparkle{
+position:fixed;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+animation: sparkle 2s linear infinite;
+}
+
+@keyframes sparkle{
+0%{opacity:1;}
+50%{opacity:0.5;}
+100%{opacity:0;}
+}
+
+/* Typing effect */
+#typedText{
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="qayde_se.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1 id="animatedName">Myyy Shaaaa 💗</h1>
+<img src="bouquet.png" class="bouquet">
+<p>You make every moment brighter just by being you.</p>
+<button class="btn" onclick="startMusic(); showPage('page2')">Enter 💌</button>
+</div>
+
+<!-- PAGE 2 (Slideshow) -->
+<div class="page" id="page2">
+<h1>Our Moments 📸</h1>
+<img id="slide" src="pic1.jpg" style="width:300px;border-radius:10px;">
+<br>
+<button class="btn" onclick="showPage('page3')">Next 💗</button>
+</div>
+
+<!-- PAGE 3 (Typing Letter) -->
+<div class="page" id="page3">
+<h1>A Letter For You ✉️</h1>
+
+<div class="letter">
+<p id="typedText"></p>
+
+<b>
+“चुरा लूं तुम्हें इस ज़माने से,  
+तो ये ज़माना ग़रीब हो जाएगा.”  
+</b>
+</div>
+
+<button class="btn" onclick="showPage('page4')">Last Page 💝</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>Will You Be My Valentine? 💘</h1>
+
+<button class="btn" onclick="alert('Yayyy! You made my day 💗')">YES</button>
+<button class="btn" id="noBtn" onmouseover="runAway()">NO</button>
+</div>
+
+<script>
+// Page navigation
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+// Music
+function startMusic(){
+document.getElementById('bgMusic').play();
+}
+
+// Running NO button
+function runAway(){
+let x = Math.random()*window.innerWidth*0.7;
+let y = Math.random()*window.innerHeight*0.7;
+document.getElementById('noBtn').style.left = x+"px";
+document.getElementById('noBtn').style.top = y+"px";
+}
+
+// Slideshow
+let pics = ["pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg","pic5.jpg","pic6.jpg","pic7.jpg"];
+let i = 0;
+setInterval(()=>{
+document.getElementById("slide").src = pics[i];
+i = (i+1)%pics.length;
+}, 1500);
+
+// Typing effect text
+let letter = `Dear Myyy Shaaaa,
+
+I don’t think words are ever enough to describe how special you are.
+You are the kind of person who makes every room brighter, every moment lighter,
+and every memory warmer.
+
+You’ve been more than just a best friend — you’ve been comfort, laughter,
+and that safe space where I can always be myself.
+
+Even in silence, your presence feels loud in the best way.
+Even in distance, your importance never fades.
+
+You are deeply valued, truly appreciated,
+and honestly irreplaceable in my life.
+
+Always your person,
+— Your Best Friend 💗`;
+
+let index = 0;
+function typeWriter(){
+if(index < letter.length){
+document.getElementById("typedText").innerHTML += letter.charAt(index);
+index++;
+setTimeout(typeWriter, 40);
+}
+}
+setTimeout(typeWriter, 1000);
+
+// Floating hearts
+setInterval(()=>{
+let heart = document.createElement("div");
+heart.innerHTML = "💗";
+heart.className = "heart";
+heart.style.left = Math.random()*100 + "vw";
+heart.style.fontSize = (20+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},500);
+
+// Sparkles
+setInterval(()=>{
+let s = document.createElement("div");
+s.className="sparkle";
+s.style.left = Math.random()*100+"vw";
+s.style.top = Math.random()*100+"vh";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
+},300);
+
+// Animated Name
+let nameText = "Myyy Shaaaa 💗";
+let n = 0;
+setInterval(()=>{
+document.getElementById("animatedName").innerHTML = nameText.slice(0,n);
+n = (n+1)% (nameText.length+1);
+},200);
+</script>
+
+</body>
+</html>
